@@ -1,0 +1,2160 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CG─APP — 20 Social Cards × 20 Languages</title>
+<style>
+:root{--g:#c9a227;--d:#7a5c00;--c:#f7f1e3;--l:#e5d9b6}
+*{box-sizing:border-box}
+body{font-family:Tahoma,"Segoe UI","Noto Sans",sans-serif;background:var(--c);color:#222;margin:0;line-height:1.85}
+header{background:linear-gradient(135deg,#c9a227,#8a6d1a);color:#fff;padding:14px;text-align:center}
+header h1{margin:0;font-size:16px}
+header p{margin:4px 0 0;font-size:11.5px}
+.langbar{display:flex;gap:6px;overflow-x:auto;background:#fff;padding:8px;border-bottom:2px solid var(--g);position:sticky;top:0;z-index:10;direction:ltr;scrollbar-width:thin}
+.langbar button{flex:none;font-size:12px;border:1px solid var(--l);background:#fffdf5;color:var(--d);padding:6px 14px;border-radius:99px;cursor:pointer;font-family:inherit}
+.langbar button.on{background:var(--g);color:#fff;border-color:var(--g)}
+main{max-width:900px;margin:auto;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--l);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05);display:flex;flex-direction:column}
+.card .img{aspect-ratio:1/1;background:linear-gradient(135deg,#fdf6df,#f7f1e3);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;border-bottom:2px solid var(--g);position:relative}
+.card .num{position:absolute;top:8px;inset-inline-end:10px;background:var(--g);color:#fff;font-size:11px;border-radius:99px;padding:2px 8px;direction:ltr}
+.card .big{font-size:20px;font-weight:bold;color:var(--d);margin-bottom:6px;overflow-wrap:anywhere}
+.card .sub{font-size:12px;color:#555;overflow-wrap:anywhere}
+.card .body{padding:10px 12px 14px}
+.cap{background:#fffdf5;border:1px dashed var(--g);border-radius:9px;padding:8px;font-size:11.5px;white-space:pre-wrap;margin-top:6px;overflow-wrap:anywhere}
+.copybtn{background:var(--g);color:#fff;border:none;border-radius:8px;padding:6px 10px;font-size:11px;margin:6px 0 0;margin-inline-end:4px;cursor:pointer;font-family:inherit}
+.btn{background:var(--g);color:#fff;border:none;border-radius:9px;padding:8px 13px;font-size:12px;margin:5px;cursor:pointer;font-family:inherit}
+.voicebar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;border-top:2px solid var(--g);padding:6px;z-index:20}
+footer{text-align:center;padding:16px;font-size:12px;color:#555}
+footer b{color:var(--d)}
+@media print{.langbar,.voicebar,.copybtn,header .btn{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>CG─APP — <span id="ttl"></span></h1>
+<p>20 languages · 20 زبان · 20 لغة</p>
+<button class="btn" onclick="window.print()">🖨 PDF</button>
+</header>
+<div class="langbar" id="lb"></div>
+<main><div class="grid" id="gr"></div></main>
+<div class="voicebar">
+<button class="btn" id="speakBtn" onclick="toggleSpeak()">🔊</button>
+<button class="btn" onclick="stopSpeak()">⏹</button>
+</div>
+<footer>
+<b id="cr"></b><br>
+<span dir="ltr">+989192699732</span>
+</footer>
+<script>
+var D={
+"fa": [
+[
+"CG─APP",
+"اپلیکیشن سلامت مطب با نام و لوگوی خودتان",
+"اپلیکیشن مطب شما، با برند خودتان روی گوشی بیمار. نوبت‌گیری، پرداخت، نسخه الکترونیک و ۲۰ زبان."
+],
+[
+"مخصوص ۴ گروه",
+"پزشکان · دندان‌پزشکان · روانشناسان · روان‌پزشکان",
+"راهکار کامل مدیریت مطب برای پزشکان، دندان‌پزشکان، روانشناسان و روان‌پزشکان."
+],
+[
+"نوبت‌گیری ۴ مرحله‌ای",
+"نوع نوبت، خدمت، روز و ساعت، مشخصات",
+"بیمار در ۴ مرحله ساده نوبت می‌گیرد؛ با محدودیت ضد سوءاستفاده."
+],
+[
+"پرداخت چندروشه",
+"بانکی · کارت‌به‌کارت · درگاه · نقدی",
+"فقط روش‌هایی که خودتان روشن می‌کنید؛ بیمار رسید را با یک دکمه به واتساپ/پیامک می‌فرستد."
+],
+[
+"بیمار خارج از کشور",
+"۸ منطقه: آمریکا، اروپا، خلیج، عراق…",
+"صفحه ویژه بیماران خارج از کشور با راهنمای پرداخت."
+],
+[
+"۲۰ زبان + RTL",
+"فارسی، عربی، کردی، انگلیسی و…",
+"رابط چندزبانه با چینش راست‌به‌چپ و چپ‌به‌راست."
+],
+[
+"PWA",
+"نصب بدون فروشگاه · صفحات عمومی آفلاین",
+"روی صفحه اصلی گوشی نصب می‌شود؛ سبک و مناسب اینترنت ضعیف."
+],
+[
+"نسخه الکترونیک",
+"نسخه بیمار + نسخه بیمار خارج از کشور",
+"نسخه‌نویسی دیجیتال با پشتیبانی دندان FDI/آزمایش و ترجمه ماشینی با بازبینی پزشک."
+],
+[
+"قفل مدیریتی",
+"امنیت اطلاعات مطب",
+"قفل مدیریتی و حساب منشی با دسترسی‌هایی که پزشک تعیین می‌کند."
+],
+[
+"پرونده بیمار",
+"فهرست، پرونده و فایل‌ها (نسخه حرفه‌ای)",
+"مدیریت کامل بیماران و فایل‌ها در یک اپ."
+],
+[
+"حسابداری",
+"درآمد و هزینه + فاکتور (حرفه‌ای)",
+"حسابداری ساده مطب و صدور رسید غیررسمی."
+],
+[
+"ترجمه زنده",
+"آزمایشی · ۲۰ زبان · ۲۴ ساعت پاک‌سازی",
+"گفتگوی زنده پزشک و بیمار با ترجمه خودکار (نیاز به حساب شخص ثالث پزشک)."
+],
+[
+"قیمت عراق",
+"فقط نسخه حرفه‌ای",
+"حرفه‌ای ۵ ساله: ۳,۹۲۰ دلار (۷۸۴ دلار در سال) — حرفه‌ای ۱۰ ساله: ۵,۱۶۰ دلار (۵۱۶ دلار در سال، بهترین ارزش). هر لایسنس: ۱ پزشک + تا ۵ کاربر/منشی. قیمت ثابت و قفل‌شده برای کل دوره. قیمت خلیج، اروپا و سایر کشورها: ۵ ساله ۹,۸۰۰ دلار — ۱۰ ساله ۱۲,۹۰۰ دلار."
+],
+[
+"چرا حرفه‌ای؟",
+"برند اختصاصی + مدیریت یکپارچه",
+"برند خودتان روی گوشی بیمار + پرونده + حسابداری + فاکتور + ترجمه زنده."
+],
+[
+"مقایسه ۵ ساله",
+"CG─APP در برابر ابزارهای ساده",
+"قیمت رقابتی با امکانات بیشتر: ۲۰ زبان، صفحه بیماران خارج، برند اختصاصی."
+],
+[
+"مراحل نصب",
+"هاست PHP + دامنه + لایسنس",
+"نصب حدود ۱۰ دقیقه؛ هاست/دامنه/SSL با شما؛ دامنه به نام مشتری."
+],
+[
+"کارت لایسنس",
+"کد ۱۶ رقمی + کلید عمومی",
+"پس از تأیید واریز، کارت دیجیتال لایسنس با کد یکتا و لینک نصب ارسال می‌شود."
+],
+[
+"پشتیبانی",
+"۱۲ ماه رایگان + پشتیبانی سالانه",
+"پشتیبانی ۱۲ ماه رایگان از ۲۰ روز پس از فروش؛ از سال دوم ۱۰٪ قیمت لایسنس در سال."
+],
+[
+"دموی رایگان",
+"۱۴ روزه",
+"دموی ۱۴ روزه رایگان؛ قبل از خرید امتحان کنید."
+],
+[
+"تماس",
+"واتساپ ⁦+989192699732⁩",
+"واتساپ: ⁦+989192699732⁩ — اینستاگرام: @moshaveran.group"
+]
+],
+"ar": [
+[
+"CG─APP",
+"تطبيق صحة العيادة باسمك وشعارك",
+"تطبيق عيادتك بعلامتك الخاصة على هاتف المريض. حجز مواعيد، دفع، وصفة إلكترونية و٢٠ لغة."
+],
+[
+"لأربع فئات",
+"أطباء · أطباء أسنان · أخصائيون نفسيون · أطباء نفسيون",
+"حل كامل لإدارة العيادة للأطباء وأطباء الأسنان والأخصائيين النفسيين والأطباء النفسيين."
+],
+[
+"حجز ٤ مراحل",
+"نوع الموعد، الخدمة، اليوم والساعة، البيانات",
+"المريض يحجز في ٤ خطوات بسيطة مع حد ضد الإساءة."
+],
+[
+"دفع متعدد",
+"بنكي · بطاقة · بوابة · نقدي",
+"فقط الطرق التي تفعّلها؛ المريض يرسل الإيصال بضغطة زر إلى واتساب/رسالة."
+],
+[
+"المرضى خارج البلاد",
+"٨ مناطق: أمريكا، أوروبا، الخليج، العراق…",
+"صفحة خاصة للمرضى خارج البلاد مع إرشادات الدفع."
+],
+[
+"٢٠ لغة + RTL",
+"عربية، كردية، فارسية، إنجليزية…",
+"واجهة متعددة اللغات مع اتجاه يمين-يسار ويسار-يمين."
+],
+[
+"PWA",
+"تثبيت بدون متجر · صفحات أوفلاين",
+"يثبّت على الشاشة الرئيسية؛ خفيف ومناسب للإنترنت الضعيف."
+],
+[
+"وصفة إلكترونية",
+"وصفة المريض + المريض خارج البلاد",
+"وصفات رقمية مع دعم أسنان FDI/فحوصات وترجمة آلية بمراجعة الطبيب."
+],
+[
+"قفل إداري",
+"أمان بيانات العيادة",
+"قفل إداري وحساب للسكرتير بصلاحيات يحددها الطبيب."
+],
+[
+"ملف المريض",
+"قائمة، ملف، ملفات (احترافي)",
+"إدارة كاملة للمرضى والملفات في تطبيق واحد."
+],
+[
+"محاسبة",
+"إيرادات ومصروفات + فاتورة (احترافي)",
+"محاسبة بسيطة للعيادة وإيصال غير رسمي."
+],
+[
+"ترجمة مباشرة",
+"تجريبية · ٢٠ لغة · مسح بعد ٢٤ ساعة",
+"محادثة مباشرة بين الطبيب والمريض بترجمة تلقائية (تحتاج حساب طرف ثالث للطبيب)."
+],
+[
+"سعر العراق",
+"النسخة الاحترافية فقط",
+"الاحترافية ٥ سنوات: ٣,٩٢٠ دولار (٧٨٤ دولاراً سنوياً) — الاحترافية ١٠ سنوات: ٥,١٦٠ دولار (٥١٦ دولاراً سنوياً، أفضل قيمة). كل ترخيص: طبيب واحد + حتى ٥ مستخدمين/سكرتير. السعر ثابت ومقفل طوال المدة. الخليج وأوروبا وبقية الدول: ٥ سنوات ٩,٨٠٠ دولار — ١٠ سنوات ١٢,٩٠٠ دولار."
+],
+[
+"لماذا احترافي؟",
+"علامة خاصة + إدارة متكاملة",
+"علامتك على هاتف المريض + ملفات + محاسبة + فاتورة + ترجمة مباشرة."
+],
+[
+"مقارنة ٥ سنوات",
+"CG─APP مقابل الأدوات البسيطة",
+"سعر منافس مع مزايا أكثر: ٢٠ لغة، صفحة لمرضى الخارج، علامة خاصة."
+],
+[
+"خطوات التركيب",
+"استضافة PHP + نطاق + ترخيص",
+"التركيب حوالي ١٠ دقائق؛ الاستضافة/النطاق/SSL على العميل؛ النطاق باسم العميل."
+],
+[
+"بطاقة الترخيص",
+"رمز ١٦ رقماً + المفتاح العام",
+"بعد تأكيد الدفع تُرسل بطاقة الترخيص الرقمية برمز فريد ورابط التثبيت."
+],
+[
+"الدعم",
+"١٢ شهراً مجاناً + دعم سنوي",
+"دعم مجاني ١٢ شهراً من ٢٠ يوماً بعد البيع؛ من السنة الثانية ١٠٪ من سعر الترخيص سنوياً."
+],
+[
+"ديمو مجاني",
+"١٤ يوماً",
+"ديمو مجاني ١٤ يوماً؛ جرّب قبل الشراء."
+],
+[
+"اتصال",
+"واتساب ⁦+989192699732⁩",
+"واتساب: ⁦+989192699732⁩ — إنستغرام: @moshaveran.group"
+]
+],
+"ckb": [
+[
+"CG─APP",
+"ئەپی تەندروستی کلینیک بە ناو و لۆگۆی خۆت",
+"ئەپی کلینیکەکەت بە براندی خۆت لەسەر مۆبایلی نەخۆش. چاوپێکەوتن، پارەدان، وەسفەی ئەلیکترۆنی و ٢٠ زمان."
+],
+[
+"بۆ ٤ گروپ",
+"پزیشک · پزیشکی ددان · دەروونناس · پزیشکی نەخۆشییە دەروونییەکان",
+"ڕێگەچارەی گشتگیر بۆ بەڕێوەبردنی کلینیک بۆ پزیشک، پزیشکی ددان، دەروونناس و پزیشکی نەخۆشییە دەروونییەکان."
+],
+[
+"چاوپێکەوتنی ٤ قۆناغی",
+"جۆری چاوپێکەوتن، خزمەت، ڕۆژ و کات، زانیاری",
+"نەخۆش لە ٤ هەنگاوی سادە چاوپێکەوتن دەگرێت؛ لەگەڵ سنووری دژ بە خراپەکاری."
+],
+[
+"پارەدانی فرەڕێگا",
+"بانکی · کارت · دەروازە · نەقد",
+"تەنها ئەو ڕێگانەی کە خۆت چالاک دەکەیت؛ نەخۆش پسوولە بە یەک دوگمە بۆ واتساپ/پەیام دەنێرێت."
+],
+[
+"نەخۆشانی دەرەوەی وڵات",
+"٨ ناوچە: ئەمریکا، ئەوروپا، کەنداو، عێراق…",
+"لاپەڕەی تایبەت بۆ نەخۆشانی دەرەوەی وڵات لەگەڵ ڕێنمایی پارەدان."
+],
+[
+"٢٠ زمان + RTL",
+"فارسی، عەرەبی، کوردی، ئینگلیزی…",
+"ڕووکاری فرەزمان لەگەڵ ڕێکخستنی ڕاست-چەپ و چەپ-ڕاست."
+],
+[
+"PWA",
+"دامەزراندن بێ فرۆشگا · لاپەڕە ئۆفلاین",
+"لەسەر شاشەی سەرەکی دادەمەزرێت؛ سووک و گونجاو بۆ ئینتەرنێتی لاواز."
+],
+[
+"وەسفەی ئەلیکترۆنی",
+"وەسفەی نەخۆش + نەخۆشی دەرەوەی وڵات",
+"وەسفەنووسی دیجیتاڵ لەگەڵ پشتگیری ددانی FDI/تاقیکردنەوە و وەرگێڕانی ئۆتۆماتیکی بە پێداچوونەوەی پزیشک."
+],
+[
+"قفڵی بەڕێوەبردن",
+"ئاسایشی زانیاری کلینیک",
+"قفڵی بەڕێوەبردن و هەژماری سکرتێر بە دەسەڵاتێک کە پزیشک دیاری دەکات."
+],
+[
+"دۆسیەی نەخۆش",
+"لیست، دۆسیە، فایلەکان (پیشەیی)",
+"بەڕێوەبردنی تەواوی نەخۆشەکان و فایلەکان لە یەک ئەپدا."
+],
+[
+"ژمێریاری",
+"داهات و خەرجی + پسوولە (پیشەیی)",
+"ژمێریاری سادەی کلینیک و دەرکردنی وەسڵی نافەرمی."
+],
+[
+"وەرگێڕانی زیندوو",
+"تاقیکاری · ٢٠ زمان · سڕینەوە دوای ٢٤ کاتژمێر",
+"گفتوگۆی زیندووی پزیشک و نەخۆش بە وەرگێڕانی ئۆتۆماتیکی (پێویست بە هەژماری لایەنی سێیەمی پزیشک)."
+],
+[
+"نرخی عێراق",
+"تەنها وەشانی پیشەیی",
+"پیشەیی ٥ ساڵ: ٣,٩٢٠ دۆلار (٧٨٤ دۆلار لە ساڵێکدا) — پیشەیی ١٠ ساڵ: ٥,١٦٠ دۆلار (٥١٦ دۆلار لە ساڵێکدا، باشترین بەها). هەر مۆڵەتێک: ١ پزیشک + هەتا ٥ بەکارهێنەر/سکرتێر. نرخ جێگیرە بۆ هەموو ماوەکە. کەنداو، ئەوروپا و وڵاتانی تر: ٥ ساڵ ٩,٨٠٠ دۆلار — ١٠ ساڵ ١٢,٩٠٠ دۆلار."
+],
+[
+"بۆچی پیشەیی؟",
+"براندی تایبەت + بەڕێوەبردنی یەکگرتوو",
+"براندی خۆت لەسەر مۆبایلی نەخۆش + دۆسیە + ژمێریاری + پسوولە + وەرگێڕانی زیندوو."
+],
+[
+"بەراوردی ٥ ساڵ",
+"CG─APP بەرامبەر ئامرازە سادەکان",
+"نرخی ڕکابەری لەگەڵ تواناکانی زیاتر: ٢٠ زمان، لاپەڕەی نەخۆشانی دەرەوە، براندی تایبەت."
+],
+[
+"هەنگاوەکانی دامەزراندن",
+"هۆستی PHP + دۆمەین + مۆڵەت",
+"دامەزراندن نزیکەی ١٠ خولەک؛ هۆست/دۆمەین/SSL لەسەر کڕیار؛ دۆمەین بە ناوی کڕیار."
+],
+[
+"کارتی مۆڵەت",
+"کۆدی ١٦ ژمارەیی + کلیلی گشتی",
+"دوای پشتڕاستکردنەوەی پارەدان کارتی مۆڵەتی دیجیتاڵ بە کۆدی یەکتا و لینکی دامەزراندن دەنێردرێت."
+],
+[
+"پشتگیری",
+"١٢ مانگ خۆڕایی + پشتگیری ساڵانە",
+"پشتگیری ١٢ مانگ خۆڕایی لە ٢٠ ڕۆژ دوای فرۆشتن؛ لە ساڵی دووەمەوە ساڵانە ١٠٪ی نرخی مۆڵەت."
+],
+[
+"دیمۆی خۆڕایی",
+"١٤ ڕۆژ",
+"دیمۆی خۆڕایی ١٤ ڕۆژ؛ پێش کڕین تاقی بکەرەوە."
+],
+[
+"پەیوەندی",
+"واتساپ ⁦+989192699732⁩",
+"واتساپ: ⁦+989192699732⁩ — ئینستاگرام: @moshaveran.group"
+]
+],
+"en": [
+[
+"CG─APP",
+"Your clinic app with your own name and logo",
+"Your clinic's app, with your own brand on the patient's phone. Booking, payments, e-prescriptions and 20 languages."
+],
+[
+"Built for 4 specialties",
+"Doctors · Dentists · Psychologists · Psychiatrists",
+"A complete clinic-management solution for doctors, dentists, psychologists and psychiatrists."
+],
+[
+"4-step booking",
+"Visit type, service, day & time, details",
+"Patients book in 4 simple steps, with anti-abuse limits."
+],
+[
+"Multiple payment methods",
+"Bank · Card-to-card · Gateway · Cash",
+"Only the methods you switch on. The patient sends the receipt to WhatsApp/SMS with one tap."
+],
+[
+"Patients abroad",
+"8 regions: USA, Europe, Gulf, Iraq…",
+"A dedicated page for patients abroad, with payment guidance."
+],
+[
+"20 languages + RTL",
+"Persian, Arabic, Kurdish, English and more",
+"Multilingual interface with right-to-left and left-to-right layouts."
+],
+[
+"PWA",
+"Install without a store · public pages work offline",
+"Installs on the phone's home screen; light and suited to weak internet."
+],
+[
+"E-prescription",
+"Patient prescription + prescription for patients abroad",
+"Digital prescriptions with FDI dental chart / lab support, and machine translation reviewed by the doctor."
+],
+[
+"Admin lock",
+"Clinic data security",
+"Admin lock and a secretary account with permissions the doctor sets."
+],
+[
+"Patient file",
+"List, file and documents (Professional)",
+"Full management of patients and files in one app."
+],
+[
+"Accounting",
+"Income & expenses + invoices (Professional)",
+"Simple clinic accounting and informal receipts."
+],
+[
+"Live translation",
+"Experimental · 20 languages · cleared after 24 hours",
+"Live doctor–patient chat with automatic translation (needs the doctor's own third-party account)."
+],
+[
+"Regional pricing",
+"Professional edition",
+"Professional edition, Gulf, Europe & other countries: 5 years $9,800 · 10 years $12,900. Price locked for the whole term."
+],
+[
+"Why Professional?",
+"Your own brand + unified management",
+"Your brand on the patient's phone + files + accounting + invoices + live translation."
+],
+[
+"5-year comparison",
+"CG─APP vs. simple tools",
+"Competitive price with more features: 20 languages, a page for patients abroad, your own brand."
+],
+[
+"Installation steps",
+"PHP hosting + domain + license",
+"Installation takes about 10 minutes; hosting/domain/SSL are yours; the domain is in the customer's name."
+],
+[
+"License card",
+"16-digit code + public key",
+"Once payment is confirmed, a digital license card with a unique code and install link is sent."
+],
+[
+"Support",
+"12 months free + yearly support",
+"12 months of free support starting 20 days after the sale; from year two, 10% of the license price per year."
+],
+[
+"Free demo",
+"14 days",
+"A free 14-day demo; try it before you buy."
+],
+[
+"Contact",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"tr": [
+[
+"CG─APP",
+"Kendi adınız ve logonuzla muayenehane uygulaması",
+"Muayenehane uygulamanız, hastanın telefonunda kendi markanızla. Randevu, ödeme, e-reçete ve 20 dil."
+],
+[
+"4 uzmanlığa özel",
+"Doktorlar · Diş hekimleri · Psikologlar · Psikiyatristler",
+"Doktorlar, diş hekimleri, psikologlar ve psikiyatristler için eksiksiz muayenehane yönetim çözümü."
+],
+[
+"4 adımda randevu",
+"Randevu türü, hizmet, gün ve saat, bilgiler",
+"Hasta 4 basit adımda randevu alır; kötüye kullanıma karşı sınırlamalar vardır."
+],
+[
+"Çoklu ödeme yöntemi",
+"Banka · Karttan karta · Sanal POS · Nakit",
+"Yalnızca sizin açtığınız yöntemler geçerlidir; hasta dekontu tek dokunuşla WhatsApp/SMS ile gönderir."
+],
+[
+"Yurt dışındaki hastalar",
+"8 bölge: ABD, Avrupa, Körfez, Irak…",
+"Yurt dışındaki hastalar için ödeme rehberli özel sayfa."
+],
+[
+"20 dil + RTL",
+"Farsça, Arapça, Kürtçe, İngilizce ve daha fazlası",
+"Sağdan sola ve soldan sağa düzenli çok dilli arayüz."
+],
+[
+"PWA",
+"Mağazasız kurulum · genel sayfalar çevrimdışı",
+"Telefonun ana ekranına kurulur; hafiftir, zayıf internete uygundur."
+],
+[
+"E-reçete",
+"Hasta reçetesi + yurt dışı hasta reçetesi",
+"FDI diş şeması / tahlil desteğiyle dijital reçete ve doktor onaylı makine çevirisi."
+],
+[
+"Yönetim kilidi",
+"Muayenehane verilerinin güvenliği",
+"Yönetim kilidi ve doktorun belirlediği yetkilerle sekreter hesabı."
+],
+[
+"Hasta dosyası",
+"Liste, dosya ve belgeler (Profesyonel sürüm)",
+"Hastaların ve dosyaların tamamı tek uygulamada yönetilir."
+],
+[
+"Muhasebe",
+"Gelir ve gider + fatura (Profesyonel)",
+"Basit muayenehane muhasebesi ve gayriresmî makbuz düzenleme."
+],
+[
+"Canlı çeviri",
+"Deneysel · 20 dil · 24 saatte temizlenir",
+"Otomatik çeviriyle canlı doktor-hasta sohbeti (doktorun kendi üçüncü taraf hesabı gerekir)."
+],
+[
+"Bölgeye özel fiyat",
+"Profesyonel sürüm",
+"Profesyonel sürüm — Körfez, Avrupa ve diğer ülkeler: 5 yıl 9.800 $ · 10 yıl 12.900 $. Fiyat tüm süre boyunca sabittir."
+],
+[
+"Neden Profesyonel?",
+"Kendi markanız + bütünleşik yönetim",
+"Hastanın telefonunda kendi markanız + dosya + muhasebe + fatura + canlı çeviri."
+],
+[
+"5 yıllık karşılaştırma",
+"CG─APP ve basit araçlar",
+"Daha fazla özellikle rekabetçi fiyat: 20 dil, yurt dışı hasta sayfası, kendi markanız."
+],
+[
+"Kurulum adımları",
+"PHP hosting + alan adı + lisans",
+"Kurulum yaklaşık 10 dakika; hosting/alan adı/SSL size aittir; alan adı müşterinin adınadır."
+],
+[
+"Lisans kartı",
+"16 haneli kod + açık anahtar",
+"Ödeme onaylandıktan sonra benzersiz kodlu ve kurulum bağlantılı dijital lisans kartı gönderilir."
+],
+[
+"Destek",
+"12 ay ücretsiz + yıllık destek",
+"Satıştan 20 gün sonra başlayan 12 ay ücretsiz destek; ikinci yıldan itibaren yılda lisans fiyatının %10'u."
+],
+[
+"Ücretsiz demo",
+"14 gün",
+"14 günlük ücretsiz demo; satın almadan önce deneyin."
+],
+[
+"İletişim",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"az": [
+[
+"CG─APP",
+"Öz adınız və loqonuzla klinika tətbiqi",
+"Klinikanızın tətbiqi, xəstənin telefonunda öz brendinizlə. Növbə, ödəniş, elektron resept və 20 dil."
+],
+[
+"4 ixtisas üçün",
+"Həkimlər · Diş həkimləri · Psixoloqlar · Psixiatrlar",
+"Həkimlər, diş həkimləri, psixoloqlar və psixiatrlar üçün tam klinika idarəetmə həlli."
+],
+[
+"4 addımda növbə",
+"Qəbul növü, xidmət, gün və saat, məlumatlar",
+"Xəstə 4 sadə addımda növbə alır; sui-istifadəyə qarşı məhdudiyyətlər var."
+],
+[
+"Çoxsaylı ödəniş üsulu",
+"Bank · Kartdan karta · Ödəniş şlüzü · Nağd",
+"Yalnız sizin aktiv etdiyiniz üsullar; xəstə qəbzi bir toxunuşla WhatsApp/SMS ilə göndərir."
+],
+[
+"Xaricdəki xəstələr",
+"8 region: ABŞ, Avropa, Körfəz, İraq…",
+"Xaricdəki xəstələr üçün ödəniş bələdçisi olan xüsusi səhifə."
+],
+[
+"20 dil + RTL",
+"Fars, ərəb, kürd, ingilis və digərləri",
+"Sağdan sola və soldan sağa düzülüşlü çoxdilli interfeys."
+],
+[
+"PWA",
+"Mağazasız quraşdırma · ümumi səhifələr oflayn",
+"Telefonun əsas ekranına quraşdırılır; yüngüldür, zəif internetə uyğundur."
+],
+[
+"Elektron resept",
+"Xəstə resepti + xaricdəki xəstə resepti",
+"FDI diş sxemi / analiz dəstəyi ilə rəqəmsal resept və həkim yoxlamalı maşın tərcüməsi."
+],
+[
+"İdarəetmə kilidi",
+"Klinika məlumatlarının təhlükəsizliyi",
+"İdarəetmə kilidi və həkimin müəyyən etdiyi icazələrlə katib hesabı."
+],
+[
+"Xəstə faylı",
+"Siyahı, fayl və sənədlər (Professional)",
+"Xəstələrin və faylların tam idarəsi bir tətbiqdə."
+],
+[
+"Mühasibat",
+"Gəlir və xərc + faktura (Professional)",
+"Sadə klinika mühasibatı və qeyri-rəsmi qəbz."
+],
+[
+"Canlı tərcümə",
+"Eksperimental · 20 dil · 24 saatda silinir",
+"Avtomatik tərcümə ilə həkim-xəstə canlı söhbəti (həkimin öz üçüncü tərəf hesabı lazımdır)."
+],
+[
+"Regiona görə qiymət",
+"Professional nüsxə",
+"Professional nüsxə — Körfəz, Avropa və digər ölkələr: 5 il 9 800 $ · 10 il 12 900 $. Qiymət bütün müddət ərzində sabitdir."
+],
+[
+"Niyə Professional?",
+"Öz brendiniz + vahid idarəetmə",
+"Xəstənin telefonunda öz brendiniz + fayl + mühasibat + faktura + canlı tərcümə."
+],
+[
+"5 illik müqayisə",
+"CG─APP və sadə alətlər",
+"Daha çox imkanla rəqabətli qiymət: 20 dil, xaricdəki xəstə səhifəsi, öz brendiniz."
+],
+[
+"Quraşdırma addımları",
+"PHP hostinq + domen + lisenziya",
+"Quraşdırma təxminən 10 dəqiqədir; hostinq/domen/SSL sizindir; domen müştərinin adınadır."
+],
+[
+"Lisenziya kartı",
+"16 rəqəmli kod + açıq açar",
+"Ödəniş təsdiqləndikdən sonra unikal kodlu və quraşdırma linkli rəqəmsal lisenziya kartı göndərilir."
+],
+[
+"Dəstək",
+"12 ay pulsuz + illik dəstək",
+"Satışdan 20 gün sonra başlayan 12 ay pulsuz dəstək; ikinci ildən ildə lisenziya qiymətinin 10%-i."
+],
+[
+"Pulsuz demo",
+"14 gün",
+"14 günlük pulsuz demo; almazdan əvvəl sınayın."
+],
+[
+"Əlaqə",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"ru": [
+[
+"CG─APP",
+"Приложение для клиники с вашим именем и логотипом",
+"Приложение вашей клиники с вашим брендом на телефоне пациента. Запись, оплата, электронные рецепты и 20 языков."
+],
+[
+"Для 4 специальностей",
+"Врачи · Стоматологи · Психологи · Психиатры",
+"Полное решение для управления клиникой: врачам, стоматологам, психологам и психиатрам."
+],
+[
+"Запись за 4 шага",
+"Тип приёма, услуга, день и время, данные",
+"Пациент записывается за 4 простых шага; есть защита от злоупотреблений."
+],
+[
+"Разные способы оплаты",
+"Банк · Перевод на карту · Шлюз · Наличные",
+"Только включённые вами способы; пациент отправляет чек в WhatsApp/SMS одним нажатием."
+],
+[
+"Пациенты из-за рубежа",
+"8 регионов: США, Европа, Залив, Ирак…",
+"Отдельная страница для зарубежных пациентов с инструкцией по оплате."
+],
+[
+"20 языков + RTL",
+"Персидский, арабский, курдский, английский и другие",
+"Многоязычный интерфейс с раскладкой справа налево и слева направо."
+],
+[
+"PWA",
+"Установка без магазина · общие страницы работают офлайн",
+"Устанавливается на главный экран телефона; лёгкое, подходит для слабого интернета."
+],
+[
+"Электронный рецепт",
+"Рецепт пациента + рецепт для зарубежного пациента",
+"Цифровой рецепт с зубной формулой FDI / анализами и машинным переводом с проверкой врача."
+],
+[
+"Замок администратора",
+"Безопасность данных клиники",
+"Замок администратора и аккаунт секретаря с правами, которые задаёт врач."
+],
+[
+"Карта пациента",
+"Список, карта и файлы (Professional)",
+"Полное управление пациентами и файлами в одном приложении."
+],
+[
+"Бухгалтерия",
+"Доходы и расходы + счета (Professional)",
+"Простая бухгалтерия клиники и неофициальные квитанции."
+],
+[
+"Живой перевод",
+"Экспериментально · 20 языков · очистка через 24 часа",
+"Живой чат врача и пациента с автоматическим переводом (нужен собственный сторонний аккаунт врача)."
+],
+[
+"Цена по региону",
+"Версия Professional",
+"Версия Professional — Залив, Европа и другие страны: 5 лет — 9 800 $, 10 лет — 12 900 $. Цена фиксируется на весь срок."
+],
+[
+"Почему Professional?",
+"Ваш бренд + единое управление",
+"Ваш бренд на телефоне пациента + карты + бухгалтерия + счета + живой перевод."
+],
+[
+"Сравнение на 5 лет",
+"CG─APP и простые инструменты",
+"Конкурентная цена и больше возможностей: 20 языков, страница для зарубежных пациентов, ваш бренд."
+],
+[
+"Шаги установки",
+"PHP-хостинг + домен + лицензия",
+"Установка занимает около 10 минут; хостинг, домен и SSL — ваши; домен оформлен на клиента."
+],
+[
+"Лицензионная карта",
+"16-значный код + открытый ключ",
+"После подтверждения оплаты отправляется цифровая лицензионная карта с уникальным кодом и ссылкой на установку."
+],
+[
+"Поддержка",
+"12 месяцев бесплатно + годовая поддержка",
+"12 месяцев бесплатной поддержки через 20 дней после продажи; со второго года — 10% стоимости лицензии в год."
+],
+[
+"Бесплатное демо",
+"14 дней",
+"Бесплатное демо на 14 дней; попробуйте до покупки."
+],
+[
+"Контакты",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"ur": [
+[
+"CG─APP",
+"آپ کے اپنے نام اور لوگو کے ساتھ کلینک ایپ",
+"آپ کے کلینک کی ایپ، مریض کے فون پر آپ کے اپنے برانڈ کے ساتھ۔ اپوائنٹمنٹ، ادائیگی، ای نسخہ اور 20 زبانیں۔"
+],
+[
+"4 شعبوں کے لیے",
+"ڈاکٹر · دندان ساز · ماہرِ نفسیات · نفسیاتی معالج",
+"ڈاکٹروں، دندان سازوں، ماہرینِ نفسیات اور نفسیاتی معالجین کے لیے کلینک مینجمنٹ کا مکمل حل۔"
+],
+[
+"4 مراحل میں اپوائنٹمنٹ",
+"وزٹ کی قسم، سروس، دن اور وقت، تفصیلات",
+"مریض 4 آسان مراحل میں اپوائنٹمنٹ لیتا ہے؛ غلط استعمال کے خلاف حدود موجود ہیں۔"
+],
+[
+"ادائیگی کے متعدد طریقے",
+"بینک · کارڈ ٹو کارڈ · گیٹ وے · نقد",
+"صرف وہی طریقے جو آپ فعال کریں؛ مریض ایک ٹچ سے رسید واٹس ایپ/ایس ایم ایس پر بھیجتا ہے۔"
+],
+[
+"بیرونِ ملک مریض",
+"8 خطے: امریکہ، یورپ، خلیج، عراق…",
+"بیرونِ ملک مریضوں کے لیے ادائیگی کی رہنمائی کے ساتھ خصوصی صفحہ۔"
+],
+[
+"20 زبانیں + RTL",
+"فارسی، عربی، کردی، انگریزی اور مزید",
+"دائیں سے بائیں اور بائیں سے دائیں ترتیب کے ساتھ کثیر لسانی انٹرفیس۔"
+],
+[
+"PWA",
+"اسٹور کے بغیر انسٹال · عام صفحات آف لائن",
+"فون کی ہوم اسکرین پر انسٹال ہوتی ہے؛ ہلکی ہے اور کمزور انٹرنیٹ کے لیے موزوں۔"
+],
+[
+"ای نسخہ",
+"مریض کا نسخہ + بیرونِ ملک مریض کا نسخہ",
+"FDI دانتوں کے چارٹ / لیب سپورٹ کے ساتھ ڈیجیٹل نسخہ اور ڈاکٹر کی جانچ کے ساتھ مشینی ترجمہ۔"
+],
+[
+"ایڈمن لاک",
+"کلینک کے ڈیٹا کی حفاظت",
+"ایڈمن لاک اور سیکریٹری اکاؤنٹ، جس کی اجازتیں ڈاکٹر طے کرتا ہے۔"
+],
+[
+"مریض کی فائل",
+"فہرست، فائل اور دستاویزات (پروفیشنل)",
+"مریضوں اور فائلوں کا مکمل انتظام ایک ہی ایپ میں۔"
+],
+[
+"اکاؤنٹنگ",
+"آمدنی اور اخراجات + انوائس (پروفیشنل)",
+"کلینک کی سادہ اکاؤنٹنگ اور غیر رسمی رسید۔"
+],
+[
+"لائیو ترجمہ",
+"تجرباتی · 20 زبانیں · 24 گھنٹے میں صفائی",
+"خودکار ترجمے کے ساتھ ڈاکٹر اور مریض کی لائیو گفتگو (ڈاکٹر کا اپنا تھرڈ پارٹی اکاؤنٹ درکار ہے)۔"
+],
+[
+"علاقے کے مطابق قیمت",
+"پروفیشنل ایڈیشن",
+"پروفیشنل ایڈیشن — خلیج، یورپ اور دیگر ممالک: 5 سال 9,800 ڈالر · 10 سال 12,900 ڈالر۔ قیمت پوری مدت کے لیے مقفل ہے۔"
+],
+[
+"پروفیشنل کیوں؟",
+"اپنا برانڈ + یکجا انتظام",
+"مریض کے فون پر آپ کا برانڈ + فائلیں + اکاؤنٹنگ + انوائس + لائیو ترجمہ۔"
+],
+[
+"5 سالہ موازنہ",
+"CG─APP بمقابلہ سادہ ٹولز",
+"زیادہ خصوصیات کے ساتھ مسابقتی قیمت: 20 زبانیں، بیرونِ ملک مریضوں کا صفحہ، آپ کا اپنا برانڈ۔"
+],
+[
+"انسٹالیشن کے مراحل",
+"PHP ہوسٹنگ + ڈومین + لائسنس",
+"انسٹالیشن تقریباً 10 منٹ؛ ہوسٹنگ/ڈومین/SSL آپ کی ہیں؛ ڈومین گاہک کے نام پر ہوتا ہے۔"
+],
+[
+"لائسنس کارڈ",
+"16 ہندسوں کا کوڈ + پبلک کی",
+"ادائیگی کی تصدیق کے بعد منفرد کوڈ اور انسٹال لنک والا ڈیجیٹل لائسنس کارڈ بھیجا جاتا ہے۔"
+],
+[
+"سپورٹ",
+"12 ماہ مفت + سالانہ سپورٹ",
+"فروخت کے 20 دن بعد سے 12 ماہ مفت سپورٹ؛ دوسرے سال سے ہر سال لائسنس کی قیمت کا 10٪۔"
+],
+[
+"مفت ڈیمو",
+"14 دن",
+"14 دن کا مفت ڈیمو؛ خریدنے سے پہلے آزمائیں۔"
+],
+[
+"رابطہ",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"ps": [
+[
+"CG─APP",
+"ستاسو د خپل نوم او لوګو سره د کلینیک اپلیکېشن",
+"ستاسو د کلینیک اپلیکېشن، د ناروغ په موبایل کې ستاسو له خپل برانډ سره. نوبت، تادیه، بریښنایي نسخه او 20 ژبې."
+],
+[
+"د 4 تخصصونو لپاره",
+"ډاکټران · د غاښونو ډاکټران · ارواپوهان · روانپوهان",
+"د ډاکټرانو، د غاښونو د ډاکټرانو، ارواپوهانو او روانپوهانو لپاره د کلینیک د مدیریت بشپړ حل."
+],
+[
+"په 4 پړاوونو کې نوبت",
+"د کتنې ډول، خدمت، ورځ او وخت، معلومات",
+"ناروغ په 4 ساده پړاوونو کې نوبت اخلي؛ د ناوړه کارونې په وړاندې محدودیتونه شته."
+],
+[
+"د تادیې ډېر ډولونه",
+"بانک · کارت ته کارت · درګاه · نغدې",
+"یوازې هغه ډولونه چې تاسو یې فعالوئ؛ ناروغ رسید په یوه ټک د واټساپ/SMS له لارې لېږي."
+],
+[
+"بهرني ناروغان",
+"8 سیمې: امریکا، اروپا، خلیج، عراق…",
+"بهرنیو ناروغانو لپاره د تادیې لارښوونې سره ځانګړې پاڼه."
+],
+[
+"20 ژبې + RTL",
+"فارسي، عربي، کوردي، انګلیسي او نورې",
+"څو ژبی انټرفېس د ښي څخه کیڼ او کیڼ څخه ښي ترتیب سره."
+],
+[
+"PWA",
+"پرته له پلورنځي نصب · عمومي پاڼې آفلاین",
+"د موبایل په کور پاڼه نصبېږي؛ سپک دی او د ضعیف انټرنټ لپاره مناسب دی."
+],
+[
+"بریښنایي نسخه",
+"د ناروغ نسخه + د بهرني ناروغ نسخه",
+"د FDI د غاښونو چارټ / لابراتوار ملاتړ سره ډیجیټل نسخه او د ډاکټر له بیاکتنې سره ماشیني ژباړه."
+],
+[
+"د مدیریت قفل",
+"د کلینیک د معلوماتو امنیت",
+"د مدیریت قفل او د منشي حساب هغو اجازو سره چې ډاکټر یې ټاکي."
+],
+[
+"د ناروغ دوسیه",
+"لیست، دوسیه او فایلونه (حرفوي)",
+"د ناروغانو او فایلونو بشپړ مدیریت په یوه اپلیکېشن کې."
+],
+[
+"محاسبه",
+"عاید او لګښت + بل (حرفوي)",
+"د کلینیک ساده محاسبه او غیررسمي رسید."
+],
+[
+"ژوندۍ ژباړه",
+"تجربوي · 20 ژبې · په 24 ساعتونو کې پاکول",
+"د اتوماتیکې ژباړې سره د ډاکټر او ناروغ ژوندۍ خبرې (د ډاکټر خپل دریمې ډلې حساب ته اړتیا ده)."
+],
+[
+"د سیمې له مخې بیه",
+"حرفوي نسخه",
+"حرفوي نسخه — خلیج، اروپا او نور هیوادونه: 5 کلونه 9,800 ډالر · 10 کلونه 12,900 ډالر. بیه د ټولې مودې لپاره ثابتېږي."
+],
+[
+"ولې حرفوي؟",
+"خپل برانډ + یووځای مدیریت",
+"د ناروغ په موبایل کې ستاسو برانډ + دوسیې + محاسبه + بل + ژوندۍ ژباړه."
+],
+[
+"د 5 کلونو پرتله",
+"CG─APP د ساده وسایلو په وړاندې",
+"د ډېرو امکاناتو سره سیالي لرونکې بیه: 20 ژبې، د بهرنیو ناروغانو پاڼه، ستاسو خپل برانډ."
+],
+[
+"د نصب پړاوونه",
+"PHP هوسټینګ + ډومین + جواز",
+"نصب نږدې 10 دقیقې؛ هوسټینګ/ډومین/SSL ستاسو دي؛ ډومین د پېرېدونکي په نوم دی."
+],
+[
+"د جواز کارت",
+"د 16 عددونو کوډ + عمومي کیلي",
+"د تادیې له تایید وروسته ځانګړي کوډ او د نصب لینک سره ډیجیټل جواز کارت لېږل کېږي."
+],
+[
+"ملاتړ",
+"12 میاشتې وړیا + کلنی ملاتړ",
+"له پلور وروسته له 20 ورځو څخه 12 میاشتې وړیا ملاتړ؛ له دویم کال څخه هر کال د جواز د بیې 10٪."
+],
+[
+"وړیا ډیمو",
+"14 ورځې",
+"د 14 ورځو وړیا ډیمو؛ له پېرلو مخکې یې وازمویئ."
+],
+[
+"اړیکه",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"fr": [
+[
+"CG─APP",
+"L'application de votre cabinet, à votre nom et à votre logo",
+"L'application de votre cabinet, avec votre propre marque sur le téléphone du patient. Rendez-vous, paiement, ordonnance électronique et 20 langues."
+],
+[
+"Pour 4 spécialités",
+"Médecins · Dentistes · Psychologues · Psychiatres",
+"Une solution complète de gestion de cabinet pour médecins, dentistes, psychologues et psychiatres."
+],
+[
+"Rendez-vous en 4 étapes",
+"Type de visite, service, jour et heure, coordonnées",
+"Le patient réserve en 4 étapes simples, avec des limites contre les abus."
+],
+[
+"Plusieurs moyens de paiement",
+"Banque · Carte à carte · Passerelle · Espèces",
+"Seuls les moyens que vous activez ; le patient envoie le reçu par WhatsApp/SMS d'un geste."
+],
+[
+"Patients à l'étranger",
+"8 régions : États-Unis, Europe, Golfe, Irak…",
+"Une page dédiée aux patients à l'étranger, avec un guide de paiement."
+],
+[
+"20 langues + RTL",
+"Persan, arabe, kurde, anglais et plus",
+"Interface multilingue avec mise en page de droite à gauche et de gauche à droite."
+],
+[
+"PWA",
+"Installation sans boutique · pages publiques hors ligne",
+"S'installe sur l'écran d'accueil ; légère et adaptée aux connexions faibles."
+],
+[
+"Ordonnance électronique",
+"Ordonnance patient + ordonnance patient étranger",
+"Ordonnance numérique avec schéma dentaire FDI / analyses et traduction automatique relue par le médecin."
+],
+[
+"Verrou d'administration",
+"Sécurité des données du cabinet",
+"Verrou d'administration et compte secrétaire avec les droits définis par le médecin."
+],
+[
+"Dossier patient",
+"Liste, dossier et fichiers (Professionnel)",
+"Gestion complète des patients et des fichiers dans une seule application."
+],
+[
+"Comptabilité",
+"Recettes et dépenses + factures (Professionnel)",
+"Comptabilité simple du cabinet et reçus non officiels."
+],
+[
+"Traduction en direct",
+"Expérimental · 20 langues · effacement sous 24 h",
+"Discussion en direct médecin-patient avec traduction automatique (compte tiers du médecin requis)."
+],
+[
+"Prix selon la région",
+"Édition Professionnelle",
+"Édition Professionnelle — Golfe, Europe et autres pays : 5 ans 9 800 $ · 10 ans 12 900 $. Prix bloqué pour toute la durée."
+],
+[
+"Pourquoi Professionnel ?",
+"Votre marque + gestion unifiée",
+"Votre marque sur le téléphone du patient + dossiers + comptabilité + factures + traduction en direct."
+],
+[
+"Comparatif sur 5 ans",
+"CG─APP face aux outils simples",
+"Un prix compétitif avec plus de fonctions : 20 langues, page patients étrangers, votre propre marque."
+],
+[
+"Étapes d'installation",
+"Hébergement PHP + domaine + licence",
+"Installation en 10 minutes environ ; hébergement, domaine et SSL sont à vous ; le domaine est au nom du client."
+],
+[
+"Carte de licence",
+"Code à 16 chiffres + clé publique",
+"Après confirmation du paiement, une carte de licence numérique avec code unique et lien d'installation est envoyée."
+],
+[
+"Assistance",
+"12 mois gratuits + assistance annuelle",
+"12 mois d'assistance gratuite à partir de 20 jours après la vente ; dès la 2e année, 10 % du prix de la licence par an."
+],
+[
+"Démo gratuite",
+"14 jours",
+"Démo gratuite de 14 jours ; essayez avant d'acheter."
+],
+[
+"Contact",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"de": [
+[
+"CG─APP",
+"Ihre Praxis-App mit Ihrem Namen und Logo",
+"Die App Ihrer Praxis mit Ihrer eigenen Marke auf dem Handy des Patienten. Termine, Zahlung, E-Rezept und 20 Sprachen."
+],
+[
+"Für 4 Fachrichtungen",
+"Ärzte · Zahnärzte · Psychologen · Psychiater",
+"Komplette Praxisverwaltung für Ärzte, Zahnärzte, Psychologen und Psychiater."
+],
+[
+"Termin in 4 Schritten",
+"Terminart, Leistung, Tag und Uhrzeit, Angaben",
+"Patienten buchen in 4 einfachen Schritten, mit Limits gegen Missbrauch."
+],
+[
+"Mehrere Zahlungsarten",
+"Bank · Karte zu Karte · Zahlungsgateway · Bar",
+"Nur die Arten, die Sie aktivieren; der Patient sendet den Beleg per WhatsApp/SMS mit einem Tipp."
+],
+[
+"Patienten im Ausland",
+"8 Regionen: USA, Europa, Golfstaaten, Irak…",
+"Eigene Seite für Patienten im Ausland mit Zahlungshinweisen."
+],
+[
+"20 Sprachen + RTL",
+"Persisch, Arabisch, Kurdisch, Englisch und mehr",
+"Mehrsprachige Oberfläche mit Layout von rechts nach links und von links nach rechts."
+],
+[
+"PWA",
+"Installation ohne Store · öffentliche Seiten offline",
+"Wird auf dem Startbildschirm installiert; leicht und für schwaches Internet geeignet."
+],
+[
+"E-Rezept",
+"Rezept für Patienten + Rezept für Patienten im Ausland",
+"Digitales Rezept mit FDI-Zahnschema / Laborunterstützung und maschineller Übersetzung, vom Arzt geprüft."
+],
+[
+"Admin-Sperre",
+"Sicherheit der Praxisdaten",
+"Admin-Sperre und Sekretariatskonto mit vom Arzt festgelegten Rechten."
+],
+[
+"Patientenakte",
+"Liste, Akte und Dateien (Professional)",
+"Vollständige Verwaltung von Patienten und Dateien in einer App."
+],
+[
+"Buchhaltung",
+"Einnahmen und Ausgaben + Rechnungen (Professional)",
+"Einfache Praxisbuchhaltung und inoffizielle Quittungen."
+],
+[
+"Live-Übersetzung",
+"Experimentell · 20 Sprachen · Löschung nach 24 Stunden",
+"Live-Chat zwischen Arzt und Patient mit automatischer Übersetzung (eigenes Drittanbieter-Konto des Arztes nötig)."
+],
+[
+"Preis je Region",
+"Professional-Edition",
+"Professional-Edition — Golfstaaten, Europa und weitere Länder: 5 Jahre 9.800 $ · 10 Jahre 12.900 $. Der Preis bleibt für die gesamte Laufzeit fest."
+],
+[
+"Warum Professional?",
+"Eigene Marke + einheitliche Verwaltung",
+"Ihre Marke auf dem Handy des Patienten + Akten + Buchhaltung + Rechnungen + Live-Übersetzung."
+],
+[
+"5-Jahres-Vergleich",
+"CG─APP im Vergleich zu einfachen Tools",
+"Wettbewerbsfähiger Preis mit mehr Funktionen: 20 Sprachen, Seite für Auslandspatienten, Ihre eigene Marke."
+],
+[
+"Installationsschritte",
+"PHP-Hosting + Domain + Lizenz",
+"Installation in etwa 10 Minuten; Hosting, Domain und SSL gehören Ihnen; die Domain läuft auf den Kunden."
+],
+[
+"Lizenzkarte",
+"16-stelliger Code + öffentlicher Schlüssel",
+"Nach Zahlungsbestätigung wird eine digitale Lizenzkarte mit eindeutigem Code und Installationslink gesendet."
+],
+[
+"Support",
+"12 Monate kostenlos + jährlicher Support",
+"12 Monate kostenloser Support ab 20 Tagen nach dem Verkauf; ab dem zweiten Jahr 10 % des Lizenzpreises pro Jahr."
+],
+[
+"Kostenlose Demo",
+"14 Tage",
+"Kostenlose 14-Tage-Demo; testen Sie vor dem Kauf."
+],
+[
+"Kontakt",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"es": [
+[
+"CG─APP",
+"La app de su consulta, con su nombre y logotipo",
+"La app de su consulta, con su propia marca en el teléfono del paciente. Citas, pagos, receta electrónica y 20 idiomas."
+],
+[
+"Para 4 especialidades",
+"Médicos · Dentistas · Psicólogos · Psiquiatras",
+"Solución completa de gestión de consulta para médicos, dentistas, psicólogos y psiquiatras."
+],
+[
+"Cita en 4 pasos",
+"Tipo de visita, servicio, día y hora, datos",
+"El paciente reserva en 4 pasos sencillos, con límites contra el abuso."
+],
+[
+"Varios métodos de pago",
+"Banco · Tarjeta a tarjeta · Pasarela · Efectivo",
+"Solo los métodos que usted active; el paciente envía el comprobante por WhatsApp/SMS con un toque."
+],
+[
+"Pacientes en el extranjero",
+"8 regiones: EE. UU., Europa, el Golfo, Irak…",
+"Página especial para pacientes en el extranjero con guía de pago."
+],
+[
+"20 idiomas + RTL",
+"Persa, árabe, kurdo, inglés y más",
+"Interfaz multilingüe con diseño de derecha a izquierda y de izquierda a derecha."
+],
+[
+"PWA",
+"Instalación sin tienda · páginas públicas sin conexión",
+"Se instala en la pantalla de inicio; ligera y apta para internet débil."
+],
+[
+"Receta electrónica",
+"Receta del paciente + receta para paciente extranjero",
+"Receta digital con odontograma FDI / análisis y traducción automática revisada por el médico."
+],
+[
+"Bloqueo de administración",
+"Seguridad de los datos de la consulta",
+"Bloqueo de administración y cuenta de secretaria con los permisos que define el médico."
+],
+[
+"Historia del paciente",
+"Lista, historia y archivos (Profesional)",
+"Gestión completa de pacientes y archivos en una sola app."
+],
+[
+"Contabilidad",
+"Ingresos y gastos + facturas (Profesional)",
+"Contabilidad sencilla de la consulta y recibos no oficiales."
+],
+[
+"Traducción en vivo",
+"Experimental · 20 idiomas · borrado en 24 horas",
+"Chat en vivo médico-paciente con traducción automática (requiere una cuenta de terceros del propio médico)."
+],
+[
+"Precio por región",
+"Edición Profesional",
+"Edición Profesional — Golfo, Europa y otros países: 5 años 9.800 $ · 10 años 12.900 $. Precio fijo durante todo el período."
+],
+[
+"¿Por qué Profesional?",
+"Su marca + gestión unificada",
+"Su marca en el teléfono del paciente + historias + contabilidad + facturas + traducción en vivo."
+],
+[
+"Comparativa a 5 años",
+"CG─APP frente a herramientas simples",
+"Precio competitivo con más funciones: 20 idiomas, página para pacientes extranjeros, su propia marca."
+],
+[
+"Pasos de instalación",
+"Hosting PHP + dominio + licencia",
+"Instalación en unos 10 minutos; el hosting, el dominio y el SSL son suyos; el dominio va a nombre del cliente."
+],
+[
+"Tarjeta de licencia",
+"Código de 16 dígitos + clave pública",
+"Tras confirmar el pago se envía una tarjeta de licencia digital con código único y enlace de instalación."
+],
+[
+"Soporte",
+"12 meses gratis + soporte anual",
+"12 meses de soporte gratuito desde 20 días después de la venta; desde el segundo año, el 10 % del precio de la licencia al año."
+],
+[
+"Demo gratuita",
+"14 días",
+"Demo gratuita de 14 días; pruebe antes de comprar."
+],
+[
+"Contacto",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"it": [
+[
+"CG─APP",
+"L'app del tuo studio, con il tuo nome e il tuo logo",
+"L'app del tuo studio, con il tuo marchio sul telefono del paziente. Appuntamenti, pagamenti, ricetta elettronica e 20 lingue."
+],
+[
+"Per 4 specialità",
+"Medici · Dentisti · Psicologi · Psichiatri",
+"Soluzione completa per la gestione dello studio per medici, dentisti, psicologi e psichiatri."
+],
+[
+"Prenotazione in 4 passaggi",
+"Tipo di visita, servizio, giorno e ora, dati",
+"Il paziente prenota in 4 semplici passaggi, con limiti contro gli abusi."
+],
+[
+"Più metodi di pagamento",
+"Banca · Da carta a carta · Gateway · Contanti",
+"Solo i metodi che attivi tu; il paziente invia la ricevuta su WhatsApp/SMS con un tocco."
+],
+[
+"Pazienti all'estero",
+"8 regioni: USA, Europa, Golfo, Iraq…",
+"Una pagina dedicata ai pazienti all'estero con guida al pagamento."
+],
+[
+"20 lingue + RTL",
+"Persiano, arabo, curdo, inglese e altre",
+"Interfaccia multilingue con impaginazione da destra a sinistra e da sinistra a destra."
+],
+[
+"PWA",
+"Installazione senza store · pagine pubbliche offline",
+"Si installa sulla schermata Home; leggera e adatta a connessioni deboli."
+],
+[
+"Ricetta elettronica",
+"Ricetta del paziente + ricetta per paziente estero",
+"Ricetta digitale con schema dentale FDI / analisi e traduzione automatica rivista dal medico."
+],
+[
+"Blocco amministrativo",
+"Sicurezza dei dati dello studio",
+"Blocco amministrativo e account segretaria con i permessi stabiliti dal medico."
+],
+[
+"Cartella paziente",
+"Elenco, cartella e file (Professional)",
+"Gestione completa di pazienti e file in un'unica app."
+],
+[
+"Contabilità",
+"Entrate e uscite + fatture (Professional)",
+"Contabilità semplice dello studio e ricevute non ufficiali."
+],
+[
+"Traduzione dal vivo",
+"Sperimentale · 20 lingue · cancellazione dopo 24 ore",
+"Chat dal vivo medico-paziente con traduzione automatica (serve un account di terze parti del medico)."
+],
+[
+"Prezzo per regione",
+"Edizione Professional",
+"Edizione Professional — Golfo, Europa e altri paesi: 5 anni 9.800 $ · 10 anni 12.900 $. Prezzo bloccato per l'intera durata."
+],
+[
+"Perché Professional?",
+"Il tuo marchio + gestione unificata",
+"Il tuo marchio sul telefono del paziente + cartelle + contabilità + fatture + traduzione dal vivo."
+],
+[
+"Confronto a 5 anni",
+"CG─APP contro strumenti semplici",
+"Prezzo competitivo con più funzioni: 20 lingue, pagina per pazienti esteri, il tuo marchio."
+],
+[
+"Fasi di installazione",
+"Hosting PHP + dominio + licenza",
+"Installazione in circa 10 minuti; hosting, dominio e SSL sono tuoi; il dominio è intestato al cliente."
+],
+[
+"Carta di licenza",
+"Codice a 16 cifre + chiave pubblica",
+"Dopo la conferma del pagamento viene inviata una carta di licenza digitale con codice univoco e link di installazione."
+],
+[
+"Assistenza",
+"12 mesi gratis + assistenza annuale",
+"12 mesi di assistenza gratuita a partire da 20 giorni dopo la vendita; dal secondo anno il 10% del prezzo della licenza all'anno."
+],
+[
+"Demo gratuita",
+"14 giorni",
+"Demo gratuita di 14 giorni; prova prima di acquistare."
+],
+[
+"Contatti",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"hy": [
+[
+"CG─APP",
+"Ձեր կլինիկայի հավելվածը՝ ձեր անվամբ և լոգոյով",
+"Ձեր կլինիկայի հավելվածը՝ ձեր սեփական բրենդով հիվանդի հեռախոսում։ Ամրագրում, վճարումներ, էլեկտրոնային դեղատոմսեր և 20 լեզու։"
+],
+[
+"Ստեղծված է 4 մասնագիտության համար",
+"Բժիշկներ · Ատամնաբույժներ · Հոգեբաններ · Հոգեբույժներ",
+"Կլինիկայի կառավարման ամբողջական լուծում բժիշկների, ատամնաբույժների, հոգեբանների և հոգեբույժների համար։"
+],
+[
+"Ամրագրում 4 քայլով",
+"Այցի տեսակ, ծառայություն, օր և ժամ, տվյալներ",
+"Հիվանդները ամրագրում են 4 պարզ քայլով՝ չարաշահումներից պաշտպանությամբ։"
+],
+[
+"Վճարման մի քանի եղանակ",
+"Բանկ · Քարտից քարտ · Դարպաս · Կանխիկ",
+"Միայն այն եղանակները, որոնք դուք միացնում եք։ Հիվանդը անդորրագիրը ուղարկում է WhatsApp/SMS-ով մեկ հպումով։"
+],
+[
+"Արտերկրի հիվանդներ",
+"8 տարածաշրջան՝ ԱՄՆ, Եվրոպա, Ծոց, Իրաք…",
+"Առանձին էջ արտերկրի հիվանդների համար՝ վճարման ուղեցույցով։"
+],
+[
+"20 լեզու + RTL",
+"Պարսկերեն, արաբերեն, քրդերեն, անգլերեն և ավելին",
+"Բազմալեզու ինտերֆեյս՝ աջից ձախ և ձախից աջ ուղղություններով։"
+],
+[
+"PWA",
+"Տեղադրում առանց խանութի · հանրային էջերը աշխատում են օֆլայն",
+"Տեղադրվում է հեռախոսի հիմնական էկրանին. թեթև է և հարմար թույլ ինտերնետի համար։"
+],
+[
+"Էլեկտրոնային դեղատոմս",
+"Հիվանդի դեղատոմս + դեղատոմս արտերկրի հիվանդների համար",
+"Թվային դեղատոմսեր՝ FDI ատամնաշարի սխեմայով և լաբորատորիայի աջակցությամբ, մեքենայական թարգմանությամբ, որը ստուգում է բժիշկը։"
+],
+[
+"Ադմինի կողպեք",
+"Կլինիկայի տվյալների անվտանգություն",
+"Ադմինի կողպեք և քարտուղարի հաշիվ՝ բժշկի սահմանած իրավասություններով։"
+],
+[
+"Հիվանդի քարտ",
+"Ցանկ, քարտ և փաստաթղթեր (Professional)",
+"Հիվանդների և քարտերի ամբողջական կառավարում մեկ հավելվածում։"
+],
+[
+"Հաշվապահություն",
+"Եկամուտ և ծախս + հաշիվ-ապրանքագրեր (Professional)",
+"Կլինիկայի պարզ հաշվապահություն և ոչ պաշտոնական անդորրագրեր։"
+],
+[
+"Կենդանի թարգմանություն",
+"Փորձարարական · 20 լեզու · ջնջվում է 24 ժամ հետո",
+"Բժշկի և հիվանդի կենդանի զրույց՝ ավտոմատ թարգմանությամբ (պահանջում է բժշկի սեփական երրորդ կողմի հաշիվը)։"
+],
+[
+"Տարածաշրջանային գներ",
+"Professional տարբերակ",
+"Professional տարբերակ — Ծոցի երկրներ, Եվրոպա և այլ երկրներ՝ 5 տարի $9,800 · 10 տարի $12,900։ Գինը ամրագրված է լիցենզիայի ողջ ժամկետի համար։ Այլ երկրների գները՝ WhatsApp-ով։"
+],
+[
+"Ինչո՞ւ Professional",
+"Ձեր սեփական բրենդը + միասնական կառավարում",
+"Ձեր բրենդը հիվանդի հեռախոսում + քարտեր + հաշվապահություն + հաշիվներ + կենդանի թարգմանություն։"
+],
+[
+"5 տարվա համեմատություն",
+"CG─APP՝ պարզ գործիքների դիմաց",
+"Մրցունակ գին՝ ավելի շատ հնարավորություններով. 20 լեզու, էջ արտերկրի հիվանդների համար, ձեր սեփական բրենդը։"
+],
+[
+"Տեղադրման քայլեր",
+"PHP հոսթինգ + դոմեյն + լիցենզիա",
+"Տեղադրումը տևում է մոտ 10 րոպե. հոսթինգը/դոմեյնը/SSL-ը ձերն են. դոմեյնը գրանցվում է հաճախորդի անունով։"
+],
+[
+"Լիցենզիայի քարտ",
+"16-նիշ կոդ + հանրային բանալի",
+"Վճարումը հաստատվելուց հետո ուղարկվում է թվային լիցենզիայի քարտ՝ եզակի կոդով և տեղադրման հղումով։"
+],
+[
+"Աջակցություն",
+"12 ամիս անվճար + տարեկան աջակցություն",
+"12 ամիս անվճար աջակցություն՝ վաճառքից 20 օր հետո սկսած. երկրորդ տարուց՝ լիցենզիայի գնի 10%-ը տարեկան։"
+],
+[
+"Անվճար դեմո",
+"14 օր",
+"Անվճար 14-օրյա դեմո. փորձեք նախքան գնելը։"
+],
+[
+"Կապ",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"pt": [
+[
+"CG─APP",
+"O app do seu consultório, com o seu nome e logotipo",
+"O app do seu consultório, com a sua própria marca no celular do paciente. Agendamento, pagamento, receita eletrônica e 20 idiomas."
+],
+[
+"Para 4 especialidades",
+"Médicos · Dentistas · Psicólogos · Psiquiatras",
+"Solução completa de gestão de consultório para médicos, dentistas, psicólogos e psiquiatras."
+],
+[
+"Agendamento em 4 passos",
+"Tipo de consulta, serviço, dia e hora, dados",
+"O paciente agenda em 4 passos simples, com limites contra abusos."
+],
+[
+"Vários meios de pagamento",
+"Banco · Cartão a cartão · Gateway · Dinheiro",
+"Somente os meios que você ativar; o paciente envia o comprovante por WhatsApp/SMS com um toque."
+],
+[
+"Pacientes no exterior",
+"8 regiões: EUA, Europa, Golfo, Iraque…",
+"Página especial para pacientes no exterior, com guia de pagamento."
+],
+[
+"20 idiomas + RTL",
+"Persa, árabe, curdo, inglês e mais",
+"Interface multilíngue com layout da direita para a esquerda e da esquerda para a direita."
+],
+[
+"PWA",
+"Instalação sem loja · páginas públicas offline",
+"Instala-se na tela inicial do celular; leve e ideal para internet fraca."
+],
+[
+"Receita eletrônica",
+"Receita do paciente + receita para paciente no exterior",
+"Receita digital com odontograma FDI / exames e tradução automática revisada pelo médico."
+],
+[
+"Bloqueio administrativo",
+"Segurança dos dados do consultório",
+"Bloqueio administrativo e conta de secretária com as permissões definidas pelo médico."
+],
+[
+"Prontuário",
+"Lista, prontuário e arquivos (Profissional)",
+"Gestão completa de pacientes e arquivos em um único app."
+],
+[
+"Contabilidade",
+"Receitas e despesas + faturas (Profissional)",
+"Contabilidade simples do consultório e recibos informais."
+],
+[
+"Tradução ao vivo",
+"Experimental · 20 idiomas · limpeza em 24 horas",
+"Chat ao vivo entre médico e paciente com tradução automática (exige conta de terceiros do próprio médico)."
+],
+[
+"Preço por região",
+"Edição Profissional",
+"Edição Profissional — Golfo, Europa e outros países: 5 anos US$ 9.800 · 10 anos US$ 12.900. Preço fixo durante todo o período."
+],
+[
+"Por que Profissional?",
+"Sua marca + gestão unificada",
+"Sua marca no celular do paciente + prontuários + contabilidade + faturas + tradução ao vivo."
+],
+[
+"Comparação de 5 anos",
+"CG─APP e ferramentas simples",
+"Preço competitivo com mais recursos: 20 idiomas, página para pacientes no exterior, sua própria marca."
+],
+[
+"Etapas de instalação",
+"Hospedagem PHP + domínio + licença",
+"Instalação em cerca de 10 minutos; hospedagem, domínio e SSL são seus; o domínio fica em nome do cliente."
+],
+[
+"Cartão de licença",
+"Código de 16 dígitos + chave pública",
+"Após a confirmação do pagamento, é enviado um cartão de licença digital com código único e link de instalação."
+],
+[
+"Suporte",
+"12 meses grátis + suporte anual",
+"12 meses de suporte gratuito a partir de 20 dias após a venda; a partir do segundo ano, 10% do preço da licença por ano."
+],
+[
+"Demonstração grátis",
+"14 dias",
+"Demonstração gratuita de 14 dias; experimente antes de comprar."
+],
+[
+"Contato",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"zh": [
+[
+"CG─APP",
+"带有您自己名称和标志的诊所应用",
+"您的诊所应用，在患者手机上展示您自己的品牌。预约、支付、电子处方，支持20种语言。"
+],
+[
+"面向4类专业人士",
+"医生 · 牙医 · 心理咨询师 · 精神科医生",
+"为医生、牙医、心理咨询师和精神科医生提供完整的诊所管理方案。"
+],
+[
+"4步完成预约",
+"就诊类型、服务、日期时间、个人信息",
+"患者只需4个简单步骤即可预约，并设有防滥用限制。"
+],
+[
+"多种支付方式",
+"银行 · 卡对卡转账 · 支付网关 · 现金",
+"仅启用您开通的方式；患者一键即可通过WhatsApp/短信发送付款凭证。"
+],
+[
+"海外患者",
+"8个地区：美国、欧洲、海湾、伊拉克…",
+"为海外患者提供专属页面和支付指引。"
+],
+[
+"20种语言 + RTL",
+"波斯语、阿拉伯语、库尔德语、英语等",
+"多语言界面，支持从右到左和从左到右排版。"
+],
+[
+"PWA",
+"无需应用商店安装 · 公共页面可离线使用",
+"可安装到手机主屏幕；轻量，适合网络较差的环境。"
+],
+[
+"电子处方",
+"患者处方 + 海外患者处方",
+"支持FDI牙位图/检验的数字处方，以及经医生审核的机器翻译。"
+],
+[
+"管理锁",
+"诊所数据安全",
+"管理锁，以及由医生设定权限的秘书账号。"
+],
+[
+"患者档案",
+"列表、档案和文件（专业版）",
+"在一个应用中完整管理患者和文件。"
+],
+[
+"财务记账",
+"收入和支出 + 发票（专业版）",
+"简单的诊所记账和非正式收据。"
+],
+[
+"实时翻译",
+"实验性 · 20种语言 · 24小时后清除",
+"医患实时聊天并自动翻译（需要医生自己的第三方账号）。"
+],
+[
+"按地区定价",
+"专业版",
+"专业版——海湾、欧洲及其他国家：5年9,800美元 · 10年12,900美元。价格在整个期限内锁定。"
+],
+[
+"为什么选专业版？",
+"自有品牌 + 统一管理",
+"患者手机上显示您的品牌 + 档案 + 记账 + 发票 + 实时翻译。"
+],
+[
+"5年对比",
+"CG─APP 与简单工具",
+"价格有竞争力，功能更多：20种语言、海外患者页面、您自己的品牌。"
+],
+[
+"安装步骤",
+"PHP主机 + 域名 + 许可证",
+"安装约需10分钟；主机、域名和SSL归您所有；域名登记在客户名下。"
+],
+[
+"许可证卡",
+"16位代码 + 公钥",
+"确认付款后，将发送带有唯一代码和安装链接的数字许可证卡。"
+],
+[
+"支持",
+"12个月免费 + 年度支持",
+"自售出后20天起提供12个月免费支持；从第二年起每年收取许可证价格的10%。"
+],
+[
+"免费演示",
+"14天",
+"14天免费演示；购买前先试用。"
+],
+[
+"联系我们",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"ja": [
+[
+"CG─APP",
+"あなた自身の名前とロゴのクリニックアプリ",
+"患者さんのスマートフォンに、あなた自身のブランドで表示されるクリニックアプリ。予約、決済、電子処方箋、20言語に対応。"
+],
+[
+"4つの専門職向け",
+"医師 · 歯科医師 · 心理士 · 精神科医",
+"医師、歯科医師、心理士、精神科医のための総合クリニック管理ソリューション。"
+],
+[
+"4ステップで予約",
+"診察の種類、サービス、日時、情報",
+"患者さんは簡単な4ステップで予約でき、悪用防止の制限もあります。"
+],
+[
+"複数の決済方法",
+"銀行 · カード間送金 · ゲートウェイ · 現金",
+"有効にした方法のみ利用可能。患者さんはワンタップで領収書をWhatsApp/SMSで送れます。"
+],
+[
+"海外の患者さん",
+"8地域：米国、欧州、湾岸、イラク…",
+"海外の患者さん向けの、支払い案内付き専用ページ。"
+],
+[
+"20言語 + RTL",
+"ペルシア語、アラビア語、クルド語、英語ほか",
+"右から左・左から右のレイアウトに対応した多言語インターフェース。"
+],
+[
+"PWA",
+"ストア不要でインストール · 公開ページはオフライン対応",
+"スマートフォンのホーム画面にインストール可能。軽量で通信が弱い環境にも対応。"
+],
+[
+"電子処方箋",
+"患者用処方箋 + 海外患者用処方箋",
+"FDI歯式／検査に対応したデジタル処方箋と、医師が確認する機械翻訳。"
+],
+[
+"管理ロック",
+"クリニックのデータを守る",
+"管理ロックと、医師が権限を設定できる秘書アカウント。"
+],
+[
+"患者カルテ",
+"一覧、カルテ、ファイル（プロフェッショナル版）",
+"患者さんとファイルの管理をひとつのアプリで。"
+],
+[
+"会計",
+"収入と支出 + 請求書（プロフェッショナル版）",
+"シンプルなクリニック会計と非公式の領収書。"
+],
+[
+"ライブ翻訳",
+"試験的機能 · 20言語 · 24時間で消去",
+"自動翻訳による医師と患者さんのライブチャット（医師自身の外部アカウントが必要です）。"
+],
+[
+"地域別価格",
+"プロフェッショナル版",
+"プロフェッショナル版（湾岸・欧州・その他の国）：5年 9,800ドル · 10年 12,900ドル。価格は契約期間中固定です。"
+],
+[
+"なぜプロフェッショナル版？",
+"自社ブランド + 統合管理",
+"患者さんのスマートフォンにあなたのブランド + カルテ + 会計 + 請求書 + ライブ翻訳。"
+],
+[
+"5年間の比較",
+"CG─APP と簡易ツール",
+"機能が多く、競争力のある価格：20言語、海外患者ページ、自社ブランド。"
+],
+[
+"導入手順",
+"PHPホスティング + ドメイン + ライセンス",
+"導入は約10分。ホスティング・ドメイン・SSLはお客様のもの。ドメインはお客様名義です。"
+],
+[
+"ライセンスカード",
+"16桁コード + 公開鍵",
+"入金確認後、固有コードとインストールリンク付きのデジタルライセンスカードをお送りします。"
+],
+[
+"サポート",
+"12か月無料 + 年間サポート",
+"販売から20日後から12か月間は無料サポート。2年目以降は年間でライセンス価格の10%。"
+],
+[
+"無料デモ",
+"14日間",
+"14日間の無料デモ。購入前にお試しください。"
+],
+[
+"お問い合わせ",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"ko": [
+[
+"CG─APP",
+"나만의 이름과 로고를 담은 클리닉 앱",
+"환자의 휴대폰에 나만의 브랜드로 표시되는 클리닉 앱. 예약, 결제, 전자처방, 20개 언어를 지원합니다."
+],
+[
+"4개 전문 분야용",
+"의사 · 치과의사 · 심리상담사 · 정신과 의사",
+"의사, 치과의사, 심리상담사, 정신과 의사를 위한 완벽한 클리닉 관리 솔루션."
+],
+[
+"4단계 예약",
+"진료 유형, 서비스, 날짜와 시간, 정보",
+"환자가 간단한 4단계로 예약하며, 악용 방지 제한이 있습니다."
+],
+[
+"다양한 결제 방식",
+"은행 · 카드 간 이체 · 게이트웨이 · 현금",
+"직접 켠 방식만 사용되며, 환자는 한 번의 터치로 영수증을 WhatsApp/문자로 보냅니다."
+],
+[
+"해외 환자",
+"8개 지역: 미국, 유럽, 걸프, 이라크…",
+"결제 안내가 포함된 해외 환자 전용 페이지."
+],
+[
+"20개 언어 + RTL",
+"페르시아어, 아랍어, 쿠르드어, 영어 등",
+"오른쪽에서 왼쪽, 왼쪽에서 오른쪽 레이아웃을 지원하는 다국어 인터페이스."
+],
+[
+"PWA",
+"스토어 없이 설치 · 공개 페이지 오프라인 지원",
+"휴대폰 홈 화면에 설치되며, 가볍고 느린 인터넷에도 적합합니다."
+],
+[
+"전자처방",
+"환자 처방 + 해외 환자 처방",
+"FDI 치아 차트/검사를 지원하는 디지털 처방과 의사가 검토하는 기계 번역."
+],
+[
+"관리자 잠금",
+"클리닉 데이터 보안",
+"관리자 잠금과 의사가 권한을 정하는 비서 계정."
+],
+[
+"환자 차트",
+"목록, 차트, 파일(프로페셔널)",
+"환자와 파일 관리를 하나의 앱에서."
+],
+[
+"회계",
+"수입·지출 + 청구서(프로페셔널)",
+"간단한 클리닉 회계와 비공식 영수증."
+],
+[
+"실시간 번역",
+"실험적 · 20개 언어 · 24시간 후 삭제",
+"자동 번역으로 의사와 환자가 실시간 채팅(의사 본인의 외부 서비스 계정 필요)."
+],
+[
+"지역별 가격",
+"프로페셔널 에디션",
+"프로페셔널 에디션 — 걸프, 유럽 및 기타 국가: 5년 9,800달러 · 10년 12,900달러. 가격은 전체 기간 동안 고정됩니다."
+],
+[
+"왜 프로페셔널인가요?",
+"나만의 브랜드 + 통합 관리",
+"환자의 휴대폰에 내 브랜드 + 차트 + 회계 + 청구서 + 실시간 번역."
+],
+[
+"5년 비교",
+"CG─APP 대 단순 도구",
+"더 많은 기능과 경쟁력 있는 가격: 20개 언어, 해외 환자 페이지, 나만의 브랜드."
+],
+[
+"설치 단계",
+"PHP 호스팅 + 도메인 + 라이선스",
+"설치는 약 10분이며, 호스팅·도메인·SSL은 고객 소유이고 도메인은 고객 명의입니다."
+],
+[
+"라이선스 카드",
+"16자리 코드 + 공개 키",
+"결제 확인 후 고유 코드와 설치 링크가 담긴 디지털 라이선스 카드를 보내 드립니다."
+],
+[
+"지원",
+"12개월 무료 + 연간 지원",
+"판매 후 20일부터 12개월 무료 지원; 2년째부터 매년 라이선스 가격의 10%."
+],
+[
+"무료 데모",
+"14일",
+"14일 무료 데모; 구매 전에 체험해 보세요."
+],
+[
+"문의",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"hi": [
+[
+"CG─APP",
+"आपके अपने नाम और लोगो के साथ क्लिनिक ऐप",
+"आपके क्लिनिक का ऐप, मरीज़ के फ़ोन पर आपके अपने ब्रांड के साथ। अपॉइंटमेंट, भुगतान, ई-प्रिस्क्रिप्शन और 20 भाषाएँ।"
+],
+[
+"4 विशेषज्ञताओं के लिए",
+"डॉक्टर · दंत चिकित्सक · मनोवैज्ञानिक · मनोचिकित्सक",
+"डॉक्टरों, दंत चिकित्सकों, मनोवैज्ञानिकों और मनोचिकित्सकों के लिए क्लिनिक प्रबंधन का संपूर्ण समाधान।"
+],
+[
+"4 चरणों में अपॉइंटमेंट",
+"विज़िट का प्रकार, सेवा, दिन और समय, जानकारी",
+"मरीज़ 4 आसान चरणों में अपॉइंटमेंट लेता है; दुरुपयोग रोकने के लिए सीमाएँ हैं।"
+],
+[
+"कई भुगतान तरीके",
+"बैंक · कार्ड से कार्ड · गेटवे · नकद",
+"केवल वही तरीके जो आप चालू करें; मरीज़ एक टैप में रसीद WhatsApp/SMS पर भेजता है।"
+],
+[
+"विदेश में रहने वाले मरीज़",
+"8 क्षेत्र: अमेरिका, यूरोप, खाड़ी, इराक…",
+"भुगतान गाइड के साथ विदेशी मरीज़ों के लिए विशेष पेज।"
+],
+[
+"20 भाषाएँ + RTL",
+"फ़ारसी, अरबी, कुर्दिश, अंग्रेज़ी और अन्य",
+"दाएँ से बाएँ और बाएँ से दाएँ लेआउट के साथ बहुभाषी इंटरफ़ेस।"
+],
+[
+"PWA",
+"स्टोर के बिना इंस्टॉल · सार्वजनिक पेज ऑफ़लाइन",
+"फ़ोन की होम स्क्रीन पर इंस्टॉल होता है; हल्का है और कमज़ोर इंटरनेट के लिए उपयुक्त।"
+],
+[
+"ई-प्रिस्क्रिप्शन",
+"मरीज़ का पर्चा + विदेशी मरीज़ का पर्चा",
+"FDI दंत चार्ट / जाँच सहायता के साथ डिजिटल पर्चा और डॉक्टर द्वारा जाँचा गया मशीन अनुवाद।"
+],
+[
+"एडमिन लॉक",
+"क्लिनिक के डेटा की सुरक्षा",
+"एडमिन लॉक और सचिव खाता, जिसकी अनुमतियाँ डॉक्टर तय करता है।"
+],
+[
+"मरीज़ की फ़ाइल",
+"सूची, फ़ाइल और दस्तावेज़ (प्रोफ़ेशनल)",
+"मरीज़ों और फ़ाइलों का पूरा प्रबंधन एक ही ऐप में।"
+],
+[
+"लेखा",
+"आय और खर्च + इनवॉइस (प्रोफ़ेशनल)",
+"क्लिनिक का सरल लेखा और अनौपचारिक रसीदें।"
+],
+[
+"लाइव अनुवाद",
+"प्रायोगिक · 20 भाषाएँ · 24 घंटे में मिटाया जाता है",
+"स्वचालित अनुवाद के साथ डॉक्टर और मरीज़ की लाइव चैट (डॉक्टर का अपना थर्ड-पार्टी खाता ज़रूरी है)।"
+],
+[
+"क्षेत्र के अनुसार कीमत",
+"प्रोफ़ेशनल संस्करण",
+"प्रोफ़ेशनल संस्करण — खाड़ी, यूरोप और अन्य देश: 5 साल 9,800 डॉलर · 10 साल 12,900 डॉलर। कीमत पूरी अवधि के लिए स्थिर रहती है।"
+],
+[
+"प्रोफ़ेशनल क्यों?",
+"आपका अपना ब्रांड + एकीकृत प्रबंधन",
+"मरीज़ के फ़ोन पर आपका ब्रांड + फ़ाइलें + लेखा + इनवॉइस + लाइव अनुवाद।"
+],
+[
+"5 साल की तुलना",
+"CG─APP बनाम साधारण टूल",
+"ज़्यादा सुविधाओं के साथ प्रतिस्पर्धी कीमत: 20 भाषाएँ, विदेशी मरीज़ों का पेज, आपका अपना ब्रांड।"
+],
+[
+"इंस्टॉलेशन के चरण",
+"PHP होस्टिंग + डोमेन + लाइसेंस",
+"इंस्टॉलेशन में लगभग 10 मिनट; होस्टिंग/डोमेन/SSL आपके हैं; डोमेन ग्राहक के नाम पर होता है।"
+],
+[
+"लाइसेंस कार्ड",
+"16 अंकों का कोड + सार्वजनिक कुंजी",
+"भुगतान की पुष्टि के बाद अद्वितीय कोड और इंस्टॉल लिंक वाला डिजिटल लाइसेंस कार्ड भेजा जाता है।"
+],
+[
+"सहायता",
+"12 महीने मुफ़्त + वार्षिक सहायता",
+"बिक्री के 20 दिन बाद से 12 महीने मुफ़्त सहायता; दूसरे साल से हर साल लाइसेंस कीमत का 10%।"
+],
+[
+"मुफ़्त डेमो",
+"14 दिन",
+"14 दिन का मुफ़्त डेमो; खरीदने से पहले आज़माएँ।"
+],
+[
+"संपर्क",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+],
+"kk": [
+[
+"CG─APP",
+"Өз атыңыз бен логотипіңіз бар клиника қолданбасы",
+"Науқастың телефонындағы өз брендіңіз бар клиника қолданбасы. Брондау, төлемдер, электрондық рецепттер және 20 тіл."
+],
+[
+"4 мамандыққа арналған",
+"Дәрігерлер · Стоматологтар · Психологтар · Психиатрлар",
+"Дәрігерлерге, стоматологтарға, психологтарға және психиатрларға арналған клиниканы басқарудың толық шешімі."
+],
+[
+"4 қадамдық брондау",
+"Қабылдау түрі, қызмет, күн мен уақыт, деректер",
+"Науқастар 4 қарапайым қадаммен брондайды, теріс пайдаланудан қорғаныс бар."
+],
+[
+"Бірнеше төлем тәсілі",
+"Банк · Картадан картаға · Шлюз · Қолма-қол",
+"Тек сіз қосқан тәсілдер. Науқас түбіртекті бір түртумен WhatsApp/SMS арқылы жібереді."
+],
+[
+"Шетелдегі науқастар",
+"8 аймақ: АҚШ, Еуропа, Парсы шығанағы, Ирак…",
+"Шетелдегі науқастарға арналған төлем нұсқаулығы бар жеке бет."
+],
+[
+"20 тіл + RTL",
+"Парсы, араб, күрд, ағылшын және т.б.",
+"Оңнан солға және солдан оңға бағытты қолдайтын көптілді интерфейс."
+],
+[
+"PWA",
+"Дүкенсіз орнату · ашық беттер офлайн жұмыс істейді",
+"Телефонның басты экранына орнатылады; жеңіл және әлсіз интернетке лайық."
+],
+[
+"Электрондық рецепт",
+"Науқас рецепті + шетелдегі науқасқа рецепт",
+"FDI тіс диаграммасы / зертхана қолдауы бар цифрлық рецепттер және дәрігер тексеретін машиналық аударма."
+],
+[
+"Әкімші құлпы",
+"Клиника деректерінің қауіпсіздігі",
+"Әкімші құлпы және дәрігер белгілеген құқықтары бар хатшы тіркелгісі."
+],
+[
+"Науқас картасы",
+"Тізім, карта және құжаттар (Professional)",
+"Науқастар мен карталарды бір қолданбада толық басқару."
+],
+[
+"Бухгалтерия",
+"Кіріс пен шығыс + шот-фактуралар (Professional)",
+"Клиниканың қарапайым бухгалтериясы және бейресми түбіртектер."
+],
+[
+"Тікелей аударма",
+"Тәжірибелік · 20 тіл · 24 сағаттан кейін өшеді",
+"Дәрігер мен науқастың автоматты аудармасы бар тікелей чаты (дәрігердің өз үшінші тарап тіркелгісі қажет)."
+],
+[
+"Аймақтық бағалар",
+"Professional нұсқасы",
+"Professional нұсқасы — Парсы шығанағы, Еуропа және басқа елдер: 5 жыл $9,800 · 10 жыл $12,900. Баға лицензияның бүкіл мерзіміне бекітілген. Басқа елдердің бағасын WhatsApp арқылы сұраңыз."
+],
+[
+"Неге Professional?",
+"Өз брендіңіз + бірыңғай басқару",
+"Науқас телефонындағы брендіңіз + карталар + бухгалтерия + шоттар + тікелей аударма."
+],
+[
+"5 жылдық салыстыру",
+"CG─APP және қарапайым құралдар",
+"Бәсекеге қабілетті баға және көбірек мүмкіндік: 20 тіл, шетелдегі науқастарға арналған бет, өз брендіңіз."
+],
+[
+"Орнату қадамдары",
+"PHP хостинг + домен + лицензия",
+"Орнату шамамен 10 минут алады; хостинг/домен/SSL сіздікі; домен клиенттің атына тіркеледі."
+],
+[
+"Лицензия картасы",
+"16 таңбалы код + ашық кілт",
+"Төлем расталғаннан кейін бірегей коды мен орнату сілтемесі бар цифрлық лицензия картасы жіберіледі."
+],
+[
+"Қолдау",
+"12 ай тегін + жыл сайынғы қолдау",
+"Сатылымнан 20 күн кейін басталатын 12 ай тегін қолдау; екінші жылдан бастап лицензия бағасының жылына 10%-ы."
+],
+[
+"Тегін демо",
+"14 күн",
+"Тегін 14 күндік демо; сатып алмас бұрын байқап көріңіз."
+],
+[
+"Байланыс",
+"WhatsApp ⁦+989192699732⁩",
+"WhatsApp: ⁦+989192699732⁩ — Instagram: @moshaveran.group"
+]
+]
+};
+var LG=[['fa','فارسی'],['ar','العربية'],['ckb','کوردی'],['en','English'],['tr','Türkçe'],['az','Azərbaycanca'],['ru','Русский'],['ur','اردو'],['ps','پښتو'],['fr','Français'],['de','Deutsch'],['es','Español'],['it','Italiano'],['hy','Հայերեն'],['pt','Português'],['zh','中文'],['ja','日本語'],['ko','한국어'],['hi','हिन्दी'],['kk','Қазақша']];
+var RTL={fa:1,ar:1,ckb:1,ur:1,ps:1};
+/* ui: save-insta, save-tiktok, copied, credit, copy, title, group */
+var U={
+fa:['ذخیره برای اینستا','ذخیره برای تیک‌تاک','کپی شد ✓','طراحی و اجرا: گروه مشاوران','کپی کپشن','بسته ۲۰ کارت تبلیغاتی','گروه مشاوران'],
+ar:['حفظ لإنستغرام','حفظ لتيك توك','تم النسخ ✓','التصميم والتنفيذ: مجموعة المستشارين','نسخ النص','حزمة ٢٠ بطاقة تسويقية','مجموعة المستشارين'],
+ckb:['پاشەکەوت بۆ ئینستا','پاشەکەوت بۆ تیک تۆک','کۆپی کرا ✓','دیزاین و جێبەجێکردن: گروپی ڕاوێژکاران','کۆپی کردنی کاپشن','پاکێجی ٢٠ کارتی ڕیکلام','گروپی ڕاوێژکاران'],
+en:['Save for Instagram','Save for TikTok','Copied ✓','Design & execution: Consultants Group','Copy caption','20 social cards'],
+tr:['Instagram için kaydet','TikTok için kaydet','Kopyalandı ✓','Tasarım ve uygulama: Danışmanlar Grubu','Metni kopyala','20 sosyal medya kartı'],
+az:['Instagram üçün saxla','TikTok üçün saxla','Kopyalandı ✓','Dizayn və icra: Məsləhətçilər Qrupu','Mətni kopyala','20 sosial kart'],
+ru:['Сохранить для Instagram','Сохранить для TikTok','Скопировано ✓','Дизайн и реализация: Группа консультантов','Копировать текст','20 карточек для соцсетей'],
+ur:['انسٹاگرام کے لیے محفوظ کریں','ٹک ٹاک کے لیے محفوظ کریں','کاپی ہو گیا ✓','ڈیزائن اور عمل درآمد: مشاورین گروپ','کیپشن کاپی کریں','20 سوشل کارڈز'],
+ps:['د انسټاګرام لپاره خوندي کړئ','د ټیک ټاک لپاره خوندي کړئ','کاپي شو ✓','ډیزاین او اجرا: د مشاورینو ډله','متن کاپي کړئ','20 ټولنیزې کارتونه'],
+fr:['Enregistrer pour Instagram','Enregistrer pour TikTok','Copié ✓','Conception et réalisation : Groupe des Consultants','Copier la légende','20 cartes pour les réseaux sociaux'],
+de:['Für Instagram speichern','Für TikTok speichern','Kopiert ✓','Design und Umsetzung: Beratergruppe','Text kopieren','20 Social-Media-Karten'],
+es:['Guardar para Instagram','Guardar para TikTok','Copiado ✓','Diseño y ejecución: Grupo de Consultores','Copiar texto','20 tarjetas para redes sociales'],
+it:['Salva per Instagram','Salva per TikTok','Copiato ✓','Progettazione e realizzazione: Gruppo Consulenti','Copia testo','20 card per i social'],
+hy:['Պահպանել Instagram-ի համար','Պահպանել TikTok-ի համար','Պատճենվեց ✓','Դիզայն և իրականացում՝ Խորհրդատուների խումբ','Պատճենել տեքստը','20 քարտ սոցիալական ցանցերի համար'],
+pt:['Salvar para Instagram','Salvar para TikTok','Copiado ✓','Design e execução: Grupo de Consultores','Copiar texto','20 cartões para redes sociais'],
+zh:['保存为Instagram图片','保存为TikTok图片','已复制 ✓','设计与执行：顾问集团','复制文案','20张社交媒体卡片'],
+ja:['Instagram用に保存','TikTok用に保存','コピーしました ✓','デザイン・制作：コンサルタンツ・グループ','キャプションをコピー','SNSカード20枚'],
+ko:['Instagram용 저장','TikTok용 저장','복사됨 ✓','디자인 및 실행: 컨설턴트 그룹','캡션 복사','SNS 카드 20장'],
+hi:['Instagram के लिए सहेजें','TikTok के लिए सहेजें','कॉपी हो गया ✓','डिज़ाइन और क्रियान्वयन: सलाहकार समूह','कैप्शन कॉपी करें','20 सोशल कार्ड'],
+kk:['Instagram үшін сақтау','TikTok үшін сақтау','Көшірілді ✓','Дизайн және орындау: Кеңесшілер тобы','Мәтінді көшіру','Әлеуметтік желіге арналған 20 карта']};
+var NOSP={zh:1,ja:1},FONT='Tahoma,"Noto Sans","Noto Sans CJK SC","Noto Sans Devanagari","Noto Sans Armenian","Segoe UI",sans-serif',L='fa',run=0;
+function ui(l){return U[l]}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function render(){
+ var u=ui(L),h='';
+ D[L].forEach(function(c,i){var n=('0'+(i+1)).slice(-2);
+  h+='<div class="card"><div class="img"><span class="num">'+n+'</span><div class="big">'+esc(c[0])+'</div><div class="sub">'+esc(c[1])+'</div></div><div class="body"><div class="cap">'+esc(c[2])+'</div><button class="copybtn" data-a="cp">'+u[4]+'</button><br><button class="copybtn" data-a="s" data-h="1350">'+u[0]+'</button><button class="copybtn" data-a="s" data-h="1920">'+u[1]+'</button></div></div>'});
+ document.getElementById('gr').innerHTML=h;
+ var rt=RTL[L]?'rtl':'ltr';document.documentElement.dir=rt;document.documentElement.lang=L;
+ document.getElementById('ttl').textContent=u[5];document.getElementById('cr').textContent=u[3];
+ document.querySelectorAll('#lb button').forEach(function(b){b.classList.toggle('on',b.id=='b-'+L)});
+}
+function setLang(l){stopSpeak();L=l;render();try{localStorage.setItem('cgc_l',l)}catch(e){}window.scrollTo(0,0)}
+(function(){var lb=document.getElementById('lb');LG.forEach(function(x){var b=document.createElement('button');b.id='b-'+x[0];b.textContent=x[1];b.onclick=function(){setLang(x[0])};lb.appendChild(b)});
+ try{var s=localStorage.getItem('cgc_l');if(s&&D[s])L=s}catch(e){}render()})();
+document.getElementById('gr').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.closest('.card');
+ if(b.dataset.a=='cp'){cp(b,k.querySelector('.cap').innerText)}
+ else if(b.dataset.a=='s'){save(k,+b.dataset.h)}});
+function cp(b,t){var o=b.innerText,ok=function(){b.innerText=ui(L)[2];setTimeout(function(){b.innerText=o},1400)},fb=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function draw(k,H){var W=1080,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),u=ui(L),rt=!!RTL[L];
+ var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fdf6df');g.addColorStop(1,'#efe2bd');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#c9a227';x.lineWidth=10;x.strokeRect(34,34,W-68,H-68);
+ x.save();x.translate(W/2,H/2);x.rotate(-.5);x.textAlign='center';x.direction=rt?'rtl':'ltr';x.fillStyle='rgba(122,92,0,.085)';x.font='bold 48px '+FONT;
+ var wm='CG─APP · '+(u[6]||'Consultants Group');
+ for(var yy=-H;yy<H;yy+=230)for(var xx=-W;xx<W*1.3;xx+=660)x.fillText(wm,xx+(yy/230%2)*330,yy);x.restore();
+ x.textAlign='center';x.direction=rt?'rtl':'ltr';
+ function wrap(t,size,max,bold){x.font=(bold?'bold ':'')+size+'px '+FONT;var o=[];t.split('\n').forEach(function(p){var cur='',ws=NOSP[L]?p.split(''):p.split(' ');ws.forEach(function(w){var n=cur?cur+(NOSP[L]?'':' ')+w:w;if(cur&&x.measureText(n).width>max){o.push(cur);cur=w}else cur=n});o.push(cur)});return o}
+ var B=wrap(k.querySelector('.big').innerText,88,880,1),S=wrap(k.querySelector('.sub').innerText,48,860,0);
+ var h=B.length*125+60+S.length*82,y=(H-h)/2+90;
+ x.fillStyle='#7a5c00';x.font='bold 88px '+FONT;B.forEach(function(t){x.fillText(t,W/2,y);y+=125});
+ x.fillStyle='#c9a227';x.fillRect(W/2-90,y-60,180,7);y+=40;
+ x.fillStyle='#444';x.font='48px '+FONT;S.forEach(function(t){x.fillText(t,W/2,y);y+=82});
+ var fy=H>1500?H-330:H-145;x.fillStyle='#7a5c00';x.font='bold 32px '+FONT;x.fillText(u[3],W/2,fy);
+ x.direction='ltr';x.fillText('+989192699732',W/2,fy+48);return c}
+function save(k,H){var a=document.createElement('a');a.download='CG-APP-'+L+'-'+k.querySelector('.num').innerText+'-'+(H>1500?'tiktok':'insta')+'.png';a.href=draw(k,H).toDataURL('image/png');a.click()}
+function stopSpeak(){run++;if(window.speechSynthesis)speechSynthesis.cancel()}
+function toggleSpeak(){if(!window.speechSynthesis){return}stopSpeak();var me=run,vs=speechSynthesis.getVoices();
+ if(vs.length&&!vs.some(function(v){return v.lang.toLowerCase().replace('_','-').split('-')[0]==L})){alert('🔇 '+LG.filter(function(x){return x[0]==L})[0][1]);return}
+ var q=[].slice.call(document.querySelectorAll('.cap')).map(function(e){return e.innerText}),i=0;
+ (function n(){if(me!=run||i>=q.length)return;var s=new SpeechSynthesisUtterance(q[i++]);s.lang=L;s.rate=.95;s.onend=n;speechSynthesis.speak(s)})()}
+</script>
+</body>
+</html>
