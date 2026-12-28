@@ -2156,5 +2156,17 @@ function toggleSpeak(){if(!window.speechSynthesis){return}stopSpeak();var me=run
  var q=[].slice.call(document.querySelectorAll('.cap')).map(function(e){return e.innerText}),i=0;
  (function n(){if(me!=run||i>=q.length)return;var s=new SpeechSynthesisUtterance(q[i++]);s.lang=L;s.rate=.95;s.onend=n;speechSynthesis.speak(s)})()}
 </script>
-</body>
+<style id="lgdd-css">.lgdd,.lgdd-box button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:start;border:3px solid #d8ae3c!important;border-radius:10px!important;padding:12px 16px!important;margin:6px 0!important;font:600 18px Tahoma,sans-serif!important;color:#fff6d8!important;background:linear-gradient(180deg,#8e1f3f,#5e1228)!important;box-shadow:0 3px 8px #0005;cursor:pointer}
+.lgdd{max-width:300px;margin:8px auto!important}.lgdd-bk{position:fixed;inset:0;z-index:3000;background:#0008;display:flex;align-items:center;justify-content:center}
+.lgdd-box{width:min(300px,80vw);max-height:75vh;overflow:auto;background:#0a1426;border:3px solid #d8ae3c;border-radius:14px;padding:8px}.lgdd-box button.on{color:#f6dd8e!important}
+@media print{.lgdd,.lgdd-bk{display:none!important}}</style>
+<script id="lgdd-js">(function(){var bar=document.querySelector('.langbar')||(document.getElementById('b-fa')||{}).parentNode;if(!bar)return;
+var bs=[].filter.call(bar.querySelectorAll('button'),function(b){return !/print/.test(b.getAttribute('onclick')||'')});if(bs.length<2)return;
+var t=document.createElement('button');t.type='button';t.className='lgdd';var n=document.createElement('span'),a=document.createElement('span');a.textContent='▾';t.append(n,a);
+var cur=bs.filter(function(b){return b.classList.contains('on')})[0]||bs[0];n.textContent='🌐 '+cur.textContent;
+bs.forEach(function(b){b.style.display='none';b.addEventListener('click',function(){cur=b;n.textContent='🌐 '+b.textContent})});
+bar.insertBefore(t,bar.firstChild);
+t.onclick=function(){var k=document.createElement('div');k.className='lgdd-bk';var x=document.createElement('div');x.className='lgdd-box';k.appendChild(x);
+bs.forEach(function(b){var o=document.createElement('button');o.type='button';o.textContent=b.textContent;if(b===cur)o.className='on';o.onclick=function(){k.remove();b.click()};x.appendChild(o)});
+k.onclick=function(e){if(e.target===k)k.remove()};document.body.appendChild(k)}})();</script></body>
 </html>
